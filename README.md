@@ -1,6 +1,6 @@
 # GERTECH — Roblox (Luau)
 
-The Roblox build of Ryan's GERTECH multiplayer manufacturing game. You start in the **GERTECH Aqua Workshop hub**: gather raw feed at the intake docks, run it through the **TETRAFORGE** (the Tetris / Forge Foundry), and spend the output at the stock exchange and the WorldSeed lattice. Everyone on every server shares one **workshop inventory**. Your XP and level save between sessions.
+The Roblox Luau source for Ryan's GERTECH multiplayer manufacturing game. The intended loop begins in the **GERTECH Aqua Workshop hub**: gather raw feed at the intake docks, run it through **TETRAFORGE** (the Tetris / Forge Foundry), and spend the output at the stock exchange and WorldSeed lattice. The source implements a Roblox-wide workshop inventory design using DataStore and MessagingService; Studio/live persistence has not been independently verified. XP and level progression remain placeholders.
 
 > **Source of truth:** the Godot project `GERTECH_Aqua_Workshop` (owned by the *Godot Continuity* bot,
 > mirrored at [`IsekaiSensei/to-world-open-crew/godot/GERTECH_Aqua_Workshop`](https://github.com/IsekaiSensei/to-world-open-crew/tree/main/godot/GERTECH_Aqua_Workshop)).
