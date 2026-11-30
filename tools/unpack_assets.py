@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Decode the look-pass images from assets/encoded/*.b64 back into binary files.
+"""Optional local-only decoder/encoder for an owner-held image bundle.
 
-The GitHub copy of this repo stores images as base64 text (the push tooling only carries
-text), so after cloning run:
+This repository intentionally does not store artwork, image binaries, or base64 payloads.
+If an owner-held local copy of assets/encoded/MANIFEST.txt and its payloads is available,
+run this script locally to restore or re-encode ignored files:
 
-    python3 tools/unpack_assets.py          # writes assets/refs, assets/sheets, assets/sky, docs/preview_iso.png
-    python3 tools/unpack_assets.py --encode # maintainers: re-encode after tools/make_assets.py
+    python3 tools/unpack_assets.py          # local decode into assets/refs, assets/sheets, assets/sky
+    python3 tools/unpack_assets.py --encode # local-only encode from those generated folders
 
-Each file is checked against assets/encoded/MANIFEST.txt (sha256, bytes).
+The entire assets/encoded/ path is gitignored. Never commit the bundle or decoded images.
+Each local file is checked against the manifest (sha256, bytes).
 """
 import base64, hashlib, os, sys
 
