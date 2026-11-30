@@ -15,12 +15,13 @@ for m in Config DecorGeometry ImageAssets ForgeRules ForgeFeed TetrominoGrid For
   { echo 'local Color3 = require("./_shim")'; sed -E 's#require\(script\.Parent\.([A-Za-z]+)\)#require("./\1")#' "../src/shared/$m.luau"; } > "build/$m.luau"
 done
 luau pure.spec.luau
-# decode base64 images after a fresh clone (GitHub stores them as text)
-if [ ! -d ../assets/refs ] && [ -f ../assets/encoded/MANIFEST.txt ]; then python3 ../tools/unpack_assets.py; fi
-# every image slot must point at a file that exists in the repo
-missing=0
-for f in $(grep -oE 'assets/[A-Za-z0-9_/-]+\.(jpg|png)' ../src/shared/ImageAssets.luau | sort -u); do
-  if [ ! -f "../$f" ]; then echo "FAIL: missing asset file $f"; missing=1; fi
-done
-[ "$missing" = 0 ] && echo "asset files: all $(grep -oE 'assets/[A-Za-z0-9_/-]+\.(jpg|png)' ../src/shared/ImageAssets.luau | sort -u | wc -l) present"
-exit $missing
+# Owner-held artwork is optional and is never stored in Git, including as base64.
+# ImageAssets defaults to empty IDs and the game uses procedural visuals until the
+# owner uploads approved local copies. Pure tests above validate slot defaults and URI parsing.
+if [ -d ../assets/refs ] || [ -d ../assets/sheets ] || [ -d ../assets/sky ]; then
+  echo "local visual files detected (ignored by Git); no repository asset requirement"
+else
+  echo "visual files: skipped (owner-held artwork is not stored in Git)"
+fi
+echo "image slots: defaults and asset-ID parsing covered by pure.spec.luau"
+exit 0

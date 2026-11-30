@@ -20,7 +20,7 @@ The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Work
   - The look: black space with star dust, gold and chrome, cyan Neon edges, Platonic frames inside crystal spheres, a torus-plus-helix wormhole, fractal sphere clusters, and a golden-spiral polyhedra chain.
   - The decor is capped at 1700 parts by test.
 - **Image slots** (`src/shared/ImageAssets.luau`): 22 slots (14 refs, 2 flipbook sheets, 6 sky faces). **All are empty.** The game falls back to procedural visuals until asset IDs are filled in.
-  - Image files are stored base64-encoded in `assets/encoded/`. `tools/unpack_assets.py` decodes them, and `tests/run.sh` does this automatically.
+  - No art binaries or base64 image payloads are stored in Git. Owner-held source images and generated upload copies are local-only; their folders are ignored.
 - **Tests:** `tests/run.sh` (luau CLI) covers board logic, line clears, scoring parity with Godot, hopper conservation, decor budget and placement, and image slots. **9263 passed, 0 failed.**
 
 ## How to test in Studio
@@ -30,8 +30,8 @@ The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Work
 3. Publish the place, then turn on **Game Settings > Security > Enable Studio Access to API Services**. DataStores and MessagingService need this. Without it, data falls back to in-memory only.
 4. Press Play. Gather at the docks, use the forge console and the stock exchange, start TETRAFORGE at the chamber, and walk into the DNA wormhole helix.
 5. Images (optional):
-   - Run `python3 tools/unpack_assets.py`.
-   - Upload the files in `assets/refs`, `assets/sheets` and `assets/sky` with the Studio Asset Manager (Bulk Import) or the Creator Dashboard.
+   - If owner-authorized local source images are available, optionally prepare local upload copies with `python3 tools/make_assets.py <folder with the PNGs>`.
+   - Upload the local files in `assets/refs`, `assets/sheets` and `assets/sky`
    - Paste each numeric **Image** id into the matching `assetId` in `ImageAssets.luau`. Empty slots keep the procedural visuals.
 6. Checks: `selene src`, `stylua --check src tests`, luau-lsp analyze, and `bash tests/run.sh`.
 
@@ -42,7 +42,7 @@ The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Work
 | v0.1 initial import (multi-part, 241d21d…) | Rojo structure, hub, shared inventory, DataStores, docs |
 | TETRAFORGE port | Real falling-block game from Godot. The server-authoritative sim replaced the timed batch. |
 | Whole shared stock | Removed the 120/56/16 per-run cap and added the rolling hopper with atomic top-ups |
-| Look pass REF_01..14 (11 parts, ending 1f1309f) | Procedural decor, image slots, encoded assets, iso preview (`docs/preview_iso.png`) |
+| Look pass REF_01..14 (11 parts, ending 1f1309f) | Procedural decor, empty image slots, owner-held local-only image sources, ignored local preview |
 | This handoff | `docs/HANDOFF.md` |
 
 Pushes go through the GitHub API in batches, so a milestone can span several commits.
@@ -82,10 +82,10 @@ The Workshop Guide turnaround sheet is **not on the box or in Ryan's Drive libra
 
 - Clone the repo, run `bash tests/run.sh`, and read `README.md`, `docs/DESIGN_MAPPING.md` and `docs/ROADMAP.md`.
 - Keep logic engine-free in `src/shared` and add tests in `tests/pure.spec.luau`. Server code goes in `src/server/Services`, and client UI in `src/client/UI`.
-- Look work: add primitives in `DecorGeometry` (stay under `PART_BUDGET`) and styles in `VisualStyle.STYLES`. Add any new image as a slot in `ImageAssets`, put a downscaled copy in `assets/`, and add it to `tools/make_assets.py` and `assets/encoded`.
+- Look work: add slot metadata to `ImageAssets`; use only owner-authorized local copies for upload preparation. Keep all art binaries, base64 payloads and generated previews out of Git.
 - Rules:
   - Godot is the source of truth for mechanics.
   - Label every placeholder.
   - Don't invent lore.
   - The portal is the **DNA wormhole helix**.
-- Reference images on the shared box: `/workspace/gertech_shared_refs/` (visual_2026-11-14, visual_2026-11-14_batch2 with INDEX.md, drive_dl). Ryan's Drive library: https://drive.google.com/drive/folders/1wZLgBCGOoOL-r5bW4xJ95fyCS4F50ULT
+- Reference images are owner-held and are not part of this public repository. Request access through the owner's authorized private-source process.

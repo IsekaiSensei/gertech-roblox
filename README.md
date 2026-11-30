@@ -89,9 +89,9 @@ The aqua workshop's undersea glass roof is still there as a part. In this look i
 ### Reference images and asset ids
 Roblox only displays images that were uploaded to Roblox. No Open Cloud key is set up here, so **nothing has been uploaded**, and every slot in `src/shared/ImageAssets.luau` is empty. While a slot is empty, the game uses the procedural pieces above and logs which slots are empty at startup.
 
-Files: `assets/refs/` holds the 14 references, downscaled to 1,024 px JPEG. Ryan's original PNGs are at `/workspace/gertech_shared_refs/visual_2026-11-14/` on the shared box. `assets/sheets/` holds the REF_12 and REF_13 flipbook sheets (6×5 frames of 168 px, 1008×840). `assets/sky/` holds the six generated star-dust skybox faces (512 px PNG). To rebuild them from the originals: `python3 tools/make_assets.py <folder with the PNGs>`.
+When owner-authorized source images are available locally, `assets/refs/`, `assets/sheets/` and `assets/sky/` hold generated upload copies. These folders are ignored by Git. Original artwork remains in owner-held storage and is not included in this repository. Rebuild local copies with `python3 tools/make_assets.py <folder with the PNGs>`.
 
-**On GitHub the images are stored as base64 text** in `assets/encoded/`, with checksums in `MANIFEST.txt`. The tooling that pushes this repo only carries text. After cloning, run `python3 tools/unpack_assets.py` to restore the binary files. `tests/run.sh` does this for you.
+**No image data is stored in Git, including base64-encoded images.** The local `assets/encoded/` folder is also ignored. All Roblox image IDs start empty, so the game uses procedural visuals until the owner uploads approved local copies and fills the matching IDs. Do not commit image binaries, base64 payloads, image manifests or preview renders.
 
 Upload, option 1, Studio Asset Manager:
 1. Open the place and go to View → Asset Manager → Images → Bulk Import.
@@ -184,7 +184,7 @@ StarterPlayerScripts.Client   (src/client)
   - Look pass:
     - Platonic solids: vertex and edge counts, equal edges, unit circumradius.
     - Decor: stays within the part budget, inside the hub and out of the keep-clear spots, and every reference has a stand-in.
-    - Image slots: empty by default, asset-id validation, and every slot's file is present.
+- Image slots: empty by default, asset-ID validation and procedural fallback are tested. Local artwork is optional and is not tracked in Git.
 
 These are static checks plus engine-free tests. **This code hasn't been run in Roblox Studio yet.** The first Studio Play session is the next verification step.
 

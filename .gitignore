@@ -5,8 +5,9 @@
 sourcemap.json
 roblox.yml
 /build
-# binaries live as base64 in assets/encoded (python3 tools/unpack_assets.py)
+# Owner-held artwork and generated image files are local-only; never commit binaries or base64
 /assets/refs/
 /assets/sheets/
 /assets/sky/
+/assets/encoded/
 /docs/preview_iso.png
