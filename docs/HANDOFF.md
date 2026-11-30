@@ -22,7 +22,7 @@ The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Work
   - The look: black space with star dust, gold and chrome, cyan Neon edges, Platonic frames inside crystal spheres, a torus-plus-helix wormhole, fractal sphere clusters, and a golden-spiral polyhedra chain.
   - The decor is capped at 1700 parts by test.
 - **Image slots** (`src/shared/ImageAssets.luau`): 22 slots (14 refs, 2 flipbook sheets, 6 sky faces). **All are empty.** The game falls back to procedural visuals until asset IDs are filled in.
-  - No art binaries or base64 image payloads are stored in Git. Owner-held source images and generated upload copies are local-only; their folders are ignored.
+  - A historical 24-file encoded artwork bundle (23 payloads plus manifest) is quarantined under `_OWNER_DELETE_REVIEW/assets/encoded/`. This folder is public and remains tracked pending owner deletion; the same blobs remain in Git history. It is not used by the active runtime. Root `assets/encoded/` and generated local artwork folders are ignored. Do not use or republish the quarantined bundle.
 - **Tests:** `tests/run.sh` covers board logic, line clears, scoring parity with Godot, hopper conservation, decor budget and placement, and image-slot defaults. The historical 14 November receipt recorded **9,263 passed, 0 failed**; the runner was updated on 29 November to make optional owner-held artwork independent, and the suite has not been rerun after that change.
 
 ## How to test in Studio
