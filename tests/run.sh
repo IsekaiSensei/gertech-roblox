@@ -15,9 +15,10 @@ for m in Config DecorGeometry ImageAssets ForgeRules ForgeFeed TetrominoGrid For
   { echo 'local Color3 = require("./_shim")'; sed -E 's#require\(script\.Parent\.([A-Za-z]+)\)#require("./\1")#' "../src/shared/$m.luau"; } > "build/$m.luau"
 done
 luau pure.spec.luau
-# Owner-held artwork is optional and is never stored in Git, including as base64.
-# ImageAssets defaults to empty IDs and the game uses procedural visuals until the
-# owner uploads approved local copies. Pure tests above validate slot defaults and URI parsing.
+# Artwork is optional; empty ImageAssets IDs use procedural visuals.
+# A historical 24-file encoded bundle is quarantined under _OWNER_DELETE_REVIEW
+# pending owner deletion. It remains tracked/public and is not used by these tests.
+# Pure tests validate empty slots and URI parsing.
 if [ -d ../assets/refs ] || [ -d ../assets/sheets ] || [ -d ../assets/sky ]; then
   echo "local visual files detected (ignored by Git); no repository asset requirement"
 else
