@@ -1,12 +1,11 @@
 # Owner Delete Review
 
-**Owner action pending.** This folder contains the historical encoded artwork bundle moved from the active `assets/encoded/` path during the 30 November GitHub review.
+**Current state (30 November 2026).** The historical encoded artwork bundle contained 23 base64 image payloads plus `MANIFEST.txt`. The 22 quarantined artwork payloads were deleted from the current branch in commit [`56197d3`](https://github.com/IsekaiSensei/gertech-roblox/commit/56197d30e1134ac4ac92c43d7794bd442b002636).
 
-- 24 tracked files: 23 base64 image payloads plus `MANIFEST.txt`
-- These are artwork payloads, not runtime code.
-- The active game uses empty image IDs and procedural visuals; the test runner does not load this bundle.
-- **This folder is not private.** The files remain visible in this public repository until the owner deletes them.
-- The original blobs also remain in Git history. Moving the paths did not erase their historical copies.
-- Do not restore, use, or republish the bundle.
+- The encoded directory now contains exactly two tracked files: `MANIFEST.txt` and the separate `docs/preview_iso.png.b64`.
+- Both remaining files were deliberately left untouched by the 22-file deletion.
+- **This is not private storage.** The two remaining files are still tracked and publicly visible in this public repository.
+- The 22 deleted payloads' original blobs remain in Git history. No history rewrite was performed.
+- Do not restore or republish the deleted payloads. Do not treat this review directory as a private archive.
 
-No deletion or Git history rewrite has been performed. Review and delete the current files if approved; any history rewrite requires a separate explicit owner decision.
+The updated artwork-free test runner has **not been rerun**. The 9,263-check result is historical and predates the 29 November 2026 runner change; it must not be presented as a current pass result.
