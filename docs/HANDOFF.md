@@ -21,7 +21,7 @@ The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Work
   - The decor is capped at 1700 parts by test.
 - **Image slots** (`src/shared/ImageAssets.luau`): 22 slots (14 refs, 2 flipbook sheets, 6 sky faces). **All are empty.** The game falls back to procedural visuals until asset IDs are filled in.
   - No art binaries or base64 image payloads are stored in Git. Owner-held source images and generated upload copies are local-only; their folders are ignored.
-- **Tests:** `tests/run.sh` (luau CLI) covers board logic, line clears, scoring parity with Godot, hopper conservation, decor budget and placement, and image slots. **9263 passed, 0 failed.**
+- **Tests:** `tests/run.sh` covers board logic, line clears, scoring parity with Godot, hopper conservation, decor budget and placement, and image-slot defaults. The historical 14 November receipt recorded **9,263 passed, 0 failed**; the runner was updated on 29 November to make optional owner-held artwork independent, and the suite has not been rerun after that change.
 
 ## How to test in Studio
 
