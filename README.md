@@ -91,7 +91,7 @@ Roblox only displays images that were uploaded to Roblox. No Open Cloud key is s
 
 When owner-authorized source images are available locally, `assets/refs/`, `assets/sheets/` and `assets/sky/` hold generated upload copies. These folders are ignored by Git. Original artwork remains in owner-held storage and is not included in this repository. Rebuild local copies with `python3 tools/make_assets.py <folder with the PNGs>`.
 
-**No image data is stored in Git, including base64-encoded images.** The local `assets/encoded/` folder is also ignored. All Roblox image IDs start empty, so the game uses procedural visuals until the owner uploads approved local copies and fills the matching IDs. Do not commit image binaries, base64 payloads, image manifests or preview renders.
+**All 22 Roblox image IDs are empty**, so the active game uses procedural visuals. A historical 24-file encoded artwork bundle (23 payloads plus manifest) has been moved out of `assets/encoded/` into [`_OWNER_DELETE_REVIEW/assets/encoded/`](https://github.com/IsekaiSensei/gertech-roblox/tree/main/_OWNER_DELETE_REVIEW/assets/encoded). This is a review folder, **not a private location**: those files remain tracked and publicly visible until the owner manually deletes them. The original blobs also remain in Git history; no history rewrite was performed. Do not use, restore, or republish this bundle. Root `assets/encoded/` and generated local artwork folders are ignored. Keep all new art binaries, base64 payloads and previews out of Git.
 
 Upload, option 1, Studio Asset Manager:
 1. Open the place and go to View → Asset Manager → Images → Bulk Import.
