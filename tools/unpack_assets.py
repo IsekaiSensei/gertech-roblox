@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Optional local-only decoder/encoder for an owner-held image bundle.
 
-This repository intentionally does not store artwork, image binaries, or base64 payloads.
-If an owner-held local copy of assets/encoded/MANIFEST.txt and its payloads is available,
-run this script locally to restore or re-encode ignored files:
+The active runtime does not require artwork; its image IDs are empty and it uses procedural fallbacks.
+A historical 24-file encoded artwork bundle is quarantined under `_OWNER_DELETE_REVIEW/assets/encoded/`.
+That folder is still tracked and publicly visible pending owner deletion; the blobs also remain in Git history.
+Do not restore, use, or republish that quarantined bundle. If a separately owner-held local copy of
+`assets/encoded/MANIFEST.txt` and its payloads is available, this script can restore or re-encode local files:
 
     python3 tools/unpack_assets.py          # local decode into assets/refs, assets/sheets, assets/sky
     python3 tools/unpack_assets.py --encode # local-only encode from those generated folders
 
-The entire assets/encoded/ path is gitignored. Never commit the bundle or decoded images.
+The root `assets/encoded/` path is gitignored. Never commit the bundle or decoded images. The owner-review copy is temporary and is not a source for builds.
 Each local file is checked against the manifest (sha256, bytes).
 """
 import base64, hashlib, os, sys
