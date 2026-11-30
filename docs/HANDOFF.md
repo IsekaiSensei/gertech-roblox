@@ -1,7 +1,9 @@
-# GERTECH Roblox — Handoff (2026-11-14)
+# GERTECH Roblox — Handoff (updated 2026-11-30; baseline 2026-11-14)
 
 Repo: https://github.com/IsekaiSensei/gertech-roblox (public). This is a Rojo 7.4 project for the Roblox (Luau) version of GERTECH.
 The Godot project in `IsekaiSensei/to-world-open-crew` (`godot/GERTECH_Aqua_Workshop`) is the **source of truth** for game logic. This repo ports that logic and adapts it to Roblox.
+
+**Current verification status (30 November 2026):** source and pure-test files are present. The historical 14 November receipt recorded 9,263 passed / 0 failed; `tests/run.sh` was changed on 29 November to remove dependence on committed owner artwork, and the suite has **not been rerun** since that change. Roblox Studio/live runtime, DataStore persistence, MessagingService cross-server behavior, and uploaded image assets remain **UNVERIFIED**. All 22 image slots are empty and procedural visuals are the fallback. XP and levels remain placeholders. This Roblox DataStore is not the universal cross-game backpack.
 
 ## What exists
 
